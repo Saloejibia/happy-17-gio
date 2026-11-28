@@ -37,4 +37,871 @@
         radial-gradient(circle at 15% 15%, rgba(14, 165, 233, 0.12), transparent 40%),
         radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.12), transparent 40%),
         linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 18px 60px;
+    }
+
+    /* Header / HUD */
+    .hud-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      background: rgba(11, 18, 28, 0.88);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+    }
+
+    .hud-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      font-size: 0.95rem;
+      color: var(--green-primary);
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green-primary);
+      box-shadow: 0 0 12px var(--green-primary);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.5; }
+    }
+
+    .step-indicators {
+      display: flex;
+      gap: 8px;
+    }
+
+    .step-pill {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #111c2b;
+      color: var(--text-muted);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.3s ease;
+    }
+
+    .step-pill.active {
+      background: linear-gradient(135deg, var(--blue-dark), var(--green-primary));
+      color: #fff;
+      border-color: var(--green-primary);
+      box-shadow: 0 0 14px var(--green-glow);
+    }
+
+    .step-pill.done {
+      background: rgba(16, 185, 129, 0.18);
+      color: var(--green-primary);
+      border-color: var(--green-primary);
+    }
+
+    /* Card Screens */
+    .screen {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 32px 26px;
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.75);
+      animation: fadeIn 0.45s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: rgba(14, 165, 233, 0.14);
+      color: var(--blue-primary);
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      margin-bottom: 14px;
+    }
+
+    h1, h2 {
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      background: linear-gradient(90deg, #ffffff, var(--blue-primary), var(--green-primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      background: linear-gradient(135deg, var(--blue-primary), var(--green-primary));
+      color: #030712;
+      box-shadow: 0 6px 20px var(--green-glow);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px var(--blue-glow);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--blue-primary);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: rgba(14, 165, 233, 0.15);
+    }
+
+    /* Stage 1: Chess */
+    .chess-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .chessboard {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      width: min(100%, 380px);
+      aspect-ratio: 1 / 1;
+      border: 3px solid var(--blue-primary);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(14, 165, 233, 0.25);
+    }
+
+    .square {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.4rem, 5vw, 2.1rem);
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      transition: background 0.2s;
+    }
+
+    .square.light { background: #1e293b; }
+    .square.dark { background: #0f172a; }
+    .square.selected {
+      background: rgba(16, 185, 129, 0.45) !important;
+      box-shadow: inset 0 0 10px var(--green-primary);
+    }
+    .square.hint {
+      box-shadow: inset 0 0 14px var(--blue-primary);
+    }
+
+    .coord-label {
+      position: absolute;
+      bottom: 2px;
+      right: 4px;
+      font-size: 0.58rem;
+      color: rgba(255,255,255,0.35);
+      font-weight: 700;
+    }
+
+    .status-msg {
+      min-height: 26px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    /* Stage 2: Memory Song */
+    .memory-box {
+      background: rgba(14, 165, 233, 0.06);
+      border: 1px solid rgba(14, 165, 233, 0.25);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 220px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: #060b12;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--blue-primary);
+      box-shadow: 0 0 12px var(--blue-glow);
+    }
+
+    .music-reveal {
+      display: none;
+      margin-top: 22px;
+      padding: 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.35), rgba(16, 185, 129, 0.2));
+      border: 1px solid var(--green-primary);
+      animation: fadeIn 0.4s ease;
+    }
+
+    .yt-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      border: none;
+      margin-top: 14px;
+    }
+
+    /* Stage 3: Football Penalty */
+    .pitch {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      height: 310px;
+      margin: 0 auto 20px;
+      border-radius: 16px;
+      background:
+        linear-gradient(180deg, #071324 0%, #0a1f33 48%, #064e3b 48%, #047857 100%);
+      border: 2px solid var(--green-primary);
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.2);
+    }
+
+    .goal-post {
+      position: absolute;
+      top: 46px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 310px;
+      height: 115px;
+      border-top: 6px solid #f8fafc;
+      border-left: 6px solid #f8fafc;
+      border-right: 6px solid #f8fafc;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.12) 0 1px, transparent 1px 14px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.12) 0 1px, transparent 1px 14px);
+    }
+
+    .keeper {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 76px;
+      background: linear-gradient(180deg, var(--blue-primary), #1d4ed8);
+      border-radius: 12px 12px 4px 4px;
+      border: 2px solid #fff;
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .target-zone {
+      position: absolute;
+      width: 72px;
+      height: 54px;
+      border-radius: 10px;
+      border: 2px dashed rgba(16, 185, 129, 0.8);
+      background: rgba(16, 185, 129, 0.14);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #fff;
+      transition: all 0.2s;
+      z-index: 3;
+    }
+
+    .target-zone:hover {
+      background: rgba(16, 185, 129, 0.38);
+      transform: scale(1.06);
+    }
+
+    .zone-tl { top: 8px; left: 10px; }
+    .zone-tr { top: 8px; right: 10px; }
+    .zone-bl { bottom: 8px; left: 10px; }
+    .zone-br { bottom: 8px; right: 10px; }
+
+    .ball {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      transition: all 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 4;
+    }
+
+    /* Final Celebration Screen */
+    .hero-banner {
+      text-align: center;
+      padding: 28px 20px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(16, 185, 129, 0.15));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      margin-bottom: 28px;
+    }
+
+    .letter-card {
+      background: #070d16;
+      border-left: 4px solid var(--green-primary);
+      border-right: 4px solid var(--blue-primary);
+      border-radius: 16px;
+      padding: 26px 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .letter-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+      line-height: 1.75;
+      color: #f8fafc;
+      font-weight: 600;
+    }
+
+    .traits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .trait-card {
+      background: #08101b;
+      border: 1px solid rgba(14, 165, 233, 0.25);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .trait-card h4 {
+      color: var(--green-primary);
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .trait-card p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .media-item {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: #060a10;
+      aspect-ratio: 4 / 5;
+      position: relative;
+    }
+
+    .media-item img,
+    .media-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .persistent-music {
+      margin-top: 26px;
+      padding: 18px;
+      border-radius: 16px;
+      background: #08111d;
+      border: 1px solid rgba(14, 165, 233, 0.3);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="container">
+    <!-- HUD -->
+    <div class="hud-bar">
+      <div class="hud-brand">
+        <span class="pulse-dot"></span>
+        <span>CADET GIO // 17</span>
+      </div>
+      <div class="step-indicators">
+        <span class="step-pill active" id="pill-1">01 ჭადრაკი</span>
+        <span class="step-pill" id="pill-2">02 მოგონება</span>
+        <span class="step-pill" id="pill-3">03 პენალტი</span>
+        <span class="step-pill" id="pill-4">17 🎉</span>
+      </div>
+    </div>
+
+    <!-- INTRO SCREEN -->
+    <div class="screen active" id="screen-0">
+      <span class="badge">სპეციალური მისია • 17 წელი</span>
+      <h1>გამარჯობა, გიო! მზად ხარ შენი დაბადების დღის მისიისთვის?</h1>
+      <p class="subtitle">
+        კადეტთა ლიცეუმის წარჩინებული მოსწავლისთვის, სტრატეგისთვის და ნამდვილი მეგობრისთვის ეს გვერდი მარტივად არ იხსნება.
+        მთავარ მილოცვამდე მისასვლელად 3 დაბრკოლება უნდა გადალახო.
+      </p>
+      <button class="btn" onclick="goToScreen(1)">მისიის დაწყება →</button>
+    </div>
+
+    <!-- STAGE 1: CHESS -->
+    <div class="screen" id="screen-1">
+      <span class="badge">დაბრკოლება 01 / 03 • სტრატეგიული სვლა</span>
+      <h2>შამათი 1 სვლაში</h2>
+      <p class="subtitle">
+        ნამდვილი სტრატეგი გადამწყვეტ სვლას ყოველთვის ხედავს. დააჭირე თეთრ ეტლს (♖) და გადაიყვანე სწორ უჯრაზე შავი მეფის დასაშამათებლად.
+      </p>
+
+      <div class="chess-wrapper">
+        <div class="chessboard" id="chessboard"></div>
+        <div class="status-msg" id="chess-status" style="color: var(--blue-primary);">
+          აირჩიე თეთრი ეტლი (e1) და გააკეთე შამათი!
+        </div>
+        <button class="btn" id="btn-next-1" style="display:none;" onclick="goToScreen(2)">
+          შემდეგი ეტაპი →
+        </button>
+      </div>
+    </div>
+
+    <!-- STAGE 2: 2023 SUMMER SONG -->
+    <div class="screen" id="screen-2">
+      <span class="badge">დაბრკოლება 02 / 03 • საიდუმლო კოდი</span>
+      <h2>გაიხსენე 2023 წლის ზაფხული...</h2>
+      <p class="subtitle">
+        კითხვა: <strong>რომელ სიმღერაზე ვცეკვავდით ერთად 2023 წლის ზაფხულში სოფელში?</strong>
+      </p>
+
+      <div class="memory-box">
+        <p style="font-size: 0.9rem; color: var(--text-muted);">
+          ჩაწერე სიმღერის ან შემსრულებლის სახელი (მაგ: <em>A.V.G</em> ან <em>Я плачу</em>) — ან დააჭირე „გახსენებას“, თუ გინდა პირდაპირ ჩაირთოს ჩვენი ტრეკი:
+        </p>
+        <div class="input-row">
+          <input type="text" id="song-input" placeholder="ჩაწერე სიმღერის სახელი..." onkeydown="if(event.key==='Enter') checkSong()" />
+          <button class="btn" onclick="checkSong()">შემოწმება</button>
+          <button class="btn btn-outline" onclick="revealSong(true)">გახსენება 🎵</button>
+        </div>
+        <div class="status-msg" id="song-status" style="margin-top: 12px;"></div>
+      </div>
+
+      <div class="music-reveal" id="music-reveal">
+        <h3 style="color: var(--green-primary); margin-bottom: 6px;">ზუსტად! A.V.G — Я плачу 🎶</h3>
+        <p style="font-size: 0.9rem; color: var(--text-main);">
+          2023 წლის ზაფხულის მთავარი ვაიბი! ჩართე მუსიკა და გადადი ბოლო დაბრკოლებაზე:
+        </p>
+        <iframe
+          id="yt-player-stage2"
+          class="yt-frame"
+          src=""
+          title="A.V.G - Я плачу"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+        <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+          <button class="btn" onclick="goToScreen(3)">ბოლო ეტაპზე გადასვლა →</button>
+          <a href="https://youtu.be/aOLXZOc2iwk?si=-cMXxG-H6pW6CErW" target="_blank" rel="noopener" style="color: var(--blue-primary); font-size: 0.88rem; font-weight: 700;">
+            გახსნა YouTube-ზე ↗
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE 3: PENALTY SHOOTOUT -->
+    <div class="screen" id="screen-3">
+      <span class="badge">დაბრკოლება 03 / 03 • გადამწყვეტი დარტყმა</span>
+      <h2>გაიტანე გამარჯვების პენალტი!</h2>
+      <p class="subtitle">
+        აირჩიე კარის ერთ-ერთი კუთხე და გაიტანე გოლი ფინალური სიურპრიზის გასახსნელად.
+      </p>
+
+      <div class="pitch">
+        <div class="goal-post">
+          <div class="target-zone zone-tl" onclick="shootPenalty('tl')">ზედა მარცხენა</div>
+          <div class="target-zone zone-tr" onclick="shootPenalty('tr')">ზედა მარჯვენა</div>
+          <div class="target-zone zone-bl" onclick="shootPenalty('bl')">ქვედა მარცხენა</div>
+          <div class="target-zone zone-br" onclick="shootPenalty('br')">ქვედა მარჯვენა</div>
+          <div class="keeper" id="keeper">🧤</div>
+        </div>
+        <div class="ball" id="ball">⚽</div>
+      </div>
+
+      <div class="status-msg" id="penalty-status" style="color: var(--green-primary);">
+        დააჭირე სასურველ კუთხეს დასარტყმელად!
+      </div>
+      <div style="text-align: center; margin-top: 16px;">
+        <button class="btn" id="btn-finish" style="display:none;" onclick="finishMission()">
+          მილოცვის გახსნა 🎉
+        </button>
+      </div>
+    </div>
+
+    <!-- FINAL SCREEN -->
+    <div class="screen" id="screen-4">
+      <div class="hero-banner">
+        <span class="badge">მისია შესრულებულია • 100%</span>
+        <h1>HAPPY 17TH BIRTHDAY, GIO!</h1>
+        <p style="color: var(--text-muted); font-size: 1rem;">
+          კადეტი • სტრატეგი • BMW-ს მოყვარული • საუკეთესო მეგობარი
+        </p>
+      </div>
+
+      <!-- PERSONAL LETTER -->
+      <div class="letter-card">
+        <div style="font-size: 0.8rem; color: var(--green-primary); font-weight: 800; letter-spacing: 1px; margin-bottom: 10px;">
+          SPECIAL MESSAGE FOR YOU ✉️
+        </div>
+        <p class="letter-text">
+          “broo happy 17 another and last year of u being a child wish u all the best my dear hope u get everything u ever wish for love u twin”
+        </p>
+      </div>
+
+      <!-- TRAITS -->
+      <div class="traits-grid">
+        <div class="trait-card">
+          <h4>🎖️ კადეტის ღირსება</h4>
+          <p>წარჩინებული, ამაყი და თავმოყვარე — ყოველთვის მაღალი სტანდარტით და პრინციპებით.</p>
+        </div>
+        <div class="trait-card">
+          <h4>♟️ ჭადრაკი & ფეხბურთი</h4>
+          <p>სტრატეგიული გონება დაფაზე და შეუპოვარი ენერგია მოედანზე.</p>
+        </div>
+        <div class="trait-card">
+          <h4>🏎️ BMW Vibe</h4>
+          <p>სისწრაფე, ხასიათი და სტილი, რომელიც ყოველთვის გამოგარჩევს.</p>
+        </div>
+        <div class="trait-card">
+          <h4>🤝 ნამდვილი Twin</h4>
+          <p>მზრუნველი, ერთგული და მეგობრული ადამიანი, რომლის იმედი ყოველთვის შეიძლება გქონდეს.</p>
+        </div>
+      </div>
+
+      <!-- GALLERY -->
+      <h2 style="margin-bottom: 6px;">ჩვენი მოგონებები 📸</h2>
+      <p class="subtitle" style="margin-bottom: 14px;">
+        საუკეთესო მომენტები ერთად.
+      </p>
+      <div class="gallery-grid" id="gallery-grid"></div>
+
+      <!-- MUSIC PLAYER -->
+      <div class="persistent-music">
+        <h3 style="color: var(--blue-primary); margin-bottom: 6px;">ჩვენი ტრეკი — 2023 წლის ზაფხული 🎧</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted);">
+          A.V.G - Я плачу • <a href="https://youtu.be/aOLXZOc2iwk?si=-cMXxG-H6pW6CErW" target="_blank" rel="noopener" style="color: var(--green-primary);">YouTube ბმული ↗</a>
+        </p>
+        <iframe
+          class="yt-frame"
+          src="https://www.youtube.com/embed/aOLXZOc2iwk"
+          title="A.V.G - Я плачу"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. MEDIA FILES (ატვირთე ეს ფაილები GitHub რეპოზიტორიაში index.html-ის გვერდით)
+    const MEDIA_FILES = [
+      { type: 'image', src: '20241208_175253.jpg' },
+      { type: 'image', src: 'Messenger_creation_11E333A2-5A31-4266-B72C-C289FCE34C2C.jpg' },
+      { type: 'image', src: '20251209_180528.jpg' },
+      { type: 'image', src: '20251209_180512.jpg' },
+      { type: 'image', src: '20260823_024006.jpg' },
+      { type: 'image', src: 'IMG_20260823_160843_307.jpg' },
+      { type: 'video', src: '20250302_202437.mp4' }
+    ];
+
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = '';
+      MEDIA_FILES.forEach(item => {
+        const box = document.createElement('div');
+        box.className = 'media-item';
+        if (item.type === 'video') {
+          const vid = document.createElement('video');
+          vid.src = item.src;
+          vid.controls = true;
+          vid.playsInline = true;
+          box.appendChild(vid);
+        } else {
+          const img = document.createElement('img');
+          img.src = item.src;
+          img.alt = 'Gio & Twin Memory';
+          box.appendChild(img);
+        }
+        grid.appendChild(box);
+      });
+    }
+
+    // 2. NAVIGATION
+    function goToScreen(step) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(`screen-${step}`).classList.add('active');
+
+      for (let i = 1; i <= 4; i++) {
+        const pill = document.getElementById(`pill-${i}`);
+        pill.classList.remove('active', 'done');
+        if (i < step) pill.classList.add('done');
+        if (i === step) pill.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 3. STAGE 1: CHESS (Back-rank mate: Re1 -> Re8#)
+    let rookSelected = false;
+    let chessSolved = false;
+    let rookPos = 'e1';
+
+    function buildChessboard() {
+      const board = document.getElementById('chessboard');
+      board.innerHTML = '';
+      const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+      const pieces = {
+        'g8': '♚',
+        'f7': '♟',
+        'g7': '♟',
+        'h7': '♟',
+        'g1': '♔'
+      };
+      pieces[rookPos] = '♖';
+
+      for (let r = 8; r >= 1; r--) {
+        for (let f = 0; f < 8; f++) {
+          const coord = files[f] + r;
+          const sq = document.createElement('div');
+          const isLight = (r + f) % 2 !== 0;
+          sq.className = `square ${isLight ? 'light' : 'dark'}`;
+          if (rookSelected && coord === rookPos) sq.classList.add('selected');
+          if (rookSelected && !chessSolved && f === 4 && r > 1) sq.classList.add('hint');
+
+          sq.textContent = pieces[coord] || '';
+          const lbl = document.createElement('span');
+          lbl.className = 'coord-label';
+          lbl.textContent = coord;
+          sq.appendChild(lbl);
+
+          sq.onclick = () => handleSquareClick(coord);
+          board.appendChild(sq);
+        }
+      }
+    }
+
+    function handleSquareClick(coord) {
+      if (chessSolved) return;
+      const status = document.getElementById('chess-status');
+
+      if (coord === rookPos) {
+        rookSelected = !rookSelected;
+        status.style.color = 'var(--blue-primary)';
+        status.textContent = rookSelected ? 'ახლა აირჩიე e8 უჯრა შამათისთვის!' : 'აირჩიე თეთრი ეტლი (e1)';
+        buildChessboard();
+        return;
+      }
+
+      if (rookSelected) {
+        if (coord === 'e8') {
+          rookPos = 'e8';
+          rookSelected = false;
+          chessSolved = true;
+          status.style.color = 'var(--green-primary)';
+          status.textContent = 'შამათი! ბრწყინვალე სტრატეგია, კადეტო! ♟️🔥';
+          document.getElementById('btn-next-1').style.display = 'inline-flex';
+          buildChessboard();
+        } else {
+          status.style.color = '#f87171';
+          status.textContent = 'ეს სვლა შამათი არ არის — სცადე ბოლო ჰორიზონტალი (e8)!';
+        }
+      }
+    }
+
+    // 4. STAGE 2: SONG MEMORY
+    function checkSong() {
+      const val = document.getElementById('song-input').value.trim().toLowerCase();
+      const status = document.getElementById('song-status');
+      if (!val) {
+        status.style.color = '#f87171';
+        status.textContent = 'ჩაწერე სიმღერის სახელი ან დააჭირე „გახსენებას“!';
+        return;
+      }
+      const keywords = ['avg', 'a.v.g', 'плачу', 'plachu', 'я плачу', 'ya plachu', 'авг'];
+      const matched = keywords.some(k => val.includes(k));
+      if (matched) {
+        revealSong(false);
+      } else {
+        status.style.color = '#fbbf24';
+        status.textContent = 'ცოტაც და გაგახსენდება! მიგანიშნებ: A.V.G — ... (ან დააჭირე „გახსენებას“)';
+      }
+    }
+
+    function revealSong(viaHint) {
+      const status = document.getElementById('song-status');
+      status.style.color = 'var(--green-primary)';
+      status.textContent = viaHint
+        ? 'აი ჩვენი 2023 წლის ზაფხულის სიმღერა!'
+        : '100%-ით სწორია! ეს მოგონება უკვდავია!';
+      const box = document.getElementById('music-reveal');
+      box.style.display = 'block';
+      const iframe = document.getElementById('yt-player-stage2');
+      if (!iframe.src) {
+        iframe.src = 'https://www.youtube.com/embed/aOLXZOc2iwk?autoplay=1';
+      }
+    }
+
+    // 5. STAGE 3: PENALTY
+    let penaltyScored = false;
+    function shootPenalty(zone) {
+      if (penaltyScored) return;
+      penaltyScored = true;
+
+      const ball = document.getElementById('ball');
+      const keeper = document.getElementById('keeper');
+      const status = document.getElementById('penalty-status');
+
+      const targets = {
+        tl: { bottom: '205px', left: '34%' },
+        tr: { bottom: '205px', left: '66%' },
+        bl: { bottom: '165px', left: '34%' },
+        br: { bottom: '165px', left: '66%' }
+      };
+
+      ball.style.bottom = targets[zone].bottom;
+      ball.style.left = targets[zone].left;
+      ball.style.transform = 'translateX(-50%) scale(0.65)';
+
+      // Keeper dives opposite direction
+      if (zone.includes('l')) {
+        keeper.style.left = '76%';
+        keeper.style.transform = 'translateX(-50%) rotate(35deg)';
+      } else {
+        keeper.style.left = '24%';
+        keeper.style.transform = 'translateX(-50%) rotate(-35deg)';
+      }
+
+      setTimeout(() => {
+        status.textContent = 'GOOOAAAL! პირდაპირ ცხრიანში! მისია შესრულებულია! ⚽🔥';
+        document.getElementById('btn-finish').style.display = 'inline-flex';
+      }, 500);
+    }
+
+    // 6. FINAL & CONFETTI
+    function finishMission() {
+      goToScreen(4);
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#0ea5e9', '#10b981', '#38bdf8', '#34d399', '#ffffff'];
+      const pieces = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 10 + 5,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speed: Math.random() * 3 + 2,
+        angle: Math.random() * 360
+      }));
+
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.speed;
+          p.angle += 3;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 260) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    buildChessboard();
+    renderGallery();
+  </script>
+</body>
+</html>
